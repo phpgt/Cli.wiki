@@ -1,0 +1,34 @@
+A single `Application` can host multiple commands. The first CLI argument selects the command name, and remaining arguments are parsed according to that command's declared parameters.
+
+Creating a multi-command app
+============================
+
+```php
+$app = new Application(
+	"Multi-command example",
+	new ArgumentList(...$argv),
+	$sumCommand,
+	$repeatCommand
+);
+$app->run();
+```
+
+In `example/06-multi-command.php`:
+
+- `sum left right` validates numeric input and prints a total
+- `repeat text [count]` repeats user text with an optional count
+- `help` is automatically available for global and per-command usage
+
+Command-level errors can throw `CommandException`, which is caught by the application and displayed on the error stream.
+
+```php
+if(!is_numeric($left) || !is_numeric($right)) {
+	throw new CommandException("Both values must be numeric");
+}
+```
+
+This keeps command logic focused while preserving consistent output and exit handling.
+
+***
+
+Next, refer to [[examples]] for complete runnable scripts.
