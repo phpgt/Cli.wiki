@@ -4,7 +4,7 @@ The primary entry point is the `Application` class, which coordinates command di
 
 The purpose of this library is to keep command line tools explicit and maintainable. Instead of reading raw `$argv` manually, each command receives an `ArgumentValueList`, giving predictable access to passed values and reducing parsing errors.
 
-Beyond argument parsing, this library includes built-in `help` and `version` commands, stream abstraction for unit testing, and colour-aware output through `Palette` and output palette methods.
+Beyond argument parsing, this library includes built-in `help` and `version` commands, stream abstraction for unit testing, colour-aware output through `Palette`, and interactive terminal helpers such as cursor movement and progress bars.
 
 A typical example
 =================
@@ -51,3 +51,5 @@ The command takes an optional positional argument (`name`) and falls back to `yo
 ***
 
 In the next section we will walk through all bundled [[examples]].
+
+You can also jump ahead to [[progress bars]] for in-place terminal updates.

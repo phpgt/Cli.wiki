@@ -27,6 +27,12 @@ Demonstrates interactive input with `readLine()` when optional arguments are omi
 6. `06-multi-command.php`
 Creates a multi-command CLI with `sum`, `repeat`, and built-in `help`.
 
+7. `07-repeating-lines.php`
+Demonstrates suppression markers for repeated consecutive output lines.
+
+8. `08-progress-bar.php`
+Shows an in-place progress bar that updates on one terminal line.
+
 The examples are intentionally small and anonymous-class based so they can be copied directly into new scripts while keeping setup noise low.
 
 ***
