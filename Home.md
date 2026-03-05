@@ -13,9 +13,10 @@ The following script is a minimal command from `example/02-greeter.php`.
 
 ```php
 $greeterCommand = new class extends Command {
-	public function run(ArgumentValueList $arguments = null):void {
+	public function run(?ArgumentValueList $arguments = null):int {
 		$name = (string)$arguments->get("name", "you");
 		$this->output("Hello, $name!");
+		return 0;
 	}
 
 	public function getName():string {
@@ -47,6 +48,16 @@ $greeterCommand = new class extends Command {
 ```
 
 The command takes an optional positional argument (`name`) and falls back to `you` when no value is passed, producing either `Hello, Greg!` or `Hello, you!`.
+
+Command exit codes
+==================
+
+`Command::run()` must return an `int` exit code.
+
+- Return `0` for success.
+- Return a non-zero code to end the application with that code.
+
+This gives commands a predictable way to exit early and makes CLI return-code handling explicit.
 
 ***
 

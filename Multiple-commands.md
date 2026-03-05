@@ -29,6 +29,11 @@ if(!is_numeric($left) || !is_numeric($right)) {
 
 This keeps command logic focused while preserving consistent output and exit handling.
 
+Commands muse also return explicit exit codes from `run()`:
+
+- `0` indicates success.
+- Any non-zero value exits the application with that code.
+
 ***
 
 Next, refer to [[examples]] for complete runnable scripts.
