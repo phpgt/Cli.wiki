@@ -21,6 +21,17 @@ $this->output("Palette reset to terminal default");
 
 `output()` writes a line and applies ANSI escape codes when a foreground/background palette is present. One-off colours reset automatically after that message, while persistent palettes remain active until `resetOutputPalette()`.
 
+To send coloured output to another stream, pass a `StreamName` enum as the fourth argument:
+
+```php
+$this->output(
+	"Error: deployment failed",
+	Palette::RED,
+	null,
+	StreamName::ERROR
+);
+```
+
 This makes it practical to standardise message types, for example:
 
 - Success: `Palette::GREEN`
@@ -30,4 +41,4 @@ This makes it practical to standardise message types, for example:
 
 ***
 
-Next, read [[multiple commands]] to structure larger CLI applications.
+Next, read [[output streams]] for stream selection, or [[multiple commands]] to structure larger CLI applications.

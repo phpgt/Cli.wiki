@@ -29,11 +29,17 @@ if(!is_numeric($left) || !is_numeric($right)) {
 
 This keeps command logic focused while preserving consistent output and exit handling.
 
-Commands muse also return explicit exit codes from `run()`:
+For manual error output inside a command, pass `StreamName::ERROR` to `writeLine()`:
+
+```php
+$this->writeLine("Could not read input file", StreamName::ERROR);
+```
+
+Commands may also return explicit exit codes from `run()`:
 
 - `0` indicates success.
 - Any non-zero value exits the application with that code.
 
 ***
 
-Next, refer to [[examples]] for complete runnable scripts.
+Next, refer to [[output streams]] for stream selection, or [[examples]] for complete runnable scripts.

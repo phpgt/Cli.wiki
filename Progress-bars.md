@@ -21,6 +21,17 @@ $progressBar->finish("Installation complete");
 
 This renders a single line that updates in place, similar to package manager output.
 
+Progress bars write to `StreamName::OUT` by default. Pass a `StreamName` enum as the fourth argument to target a different stream:
+
+```php
+$progressBar = $this->createProgressBar(
+	100,
+	"Installing",
+	30,
+	StreamName::ERROR
+);
+```
+
 ProgressBar API
 ===============
 
@@ -46,8 +57,8 @@ Cursor movement is exposed through both `Stream` and command helper methods:
 - `rewindCursor()`
 - `clearLine()`
 
-These methods make it easy to build interactive terminal UIs beyond progress bars.
+These methods make it easy to build interactive terminal UIs beyond progress bars. Each cursor helper accepts an optional `StreamName` argument when cursor control should be written somewhere other than standard output.
 
 ***
 
-See [[examples]] for runnable scripts including `example/08-progress-bar.php`.
+See [[output streams]] for stream selection, or [[examples]] for runnable scripts including `example/08-progress-bar.php`.

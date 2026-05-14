@@ -4,7 +4,7 @@ The primary entry point is the `Application` class, which coordinates command di
 
 The purpose of this library is to keep command line tools explicit and maintainable. Instead of reading raw `$argv` manually, each command receives an `ArgumentValueList`, giving predictable access to passed values and reducing parsing errors.
 
-Beyond argument parsing, this library includes built-in `help` and `version` commands, stream abstraction for unit testing, colour-aware output through `Palette`, and interactive terminal helpers such as cursor movement and progress bars.
+Beyond argument parsing, this library includes built-in `help` and `version` commands, stream abstraction for unit testing, enum-backed stream selection through `StreamName`, colour-aware output through `Palette`, and interactive terminal helpers such as cursor movement and progress bars.
 
 A typical example
 =================
@@ -63,4 +63,4 @@ This gives commands a predictable way to exit early and makes CLI return-code ha
 
 In the next section we will walk through all bundled [[examples]].
 
-You can also jump ahead to [[progress bars]] for in-place terminal updates.
+You can also jump ahead to [[output streams]] for standard/error output, or [[progress bars]] for in-place terminal updates.

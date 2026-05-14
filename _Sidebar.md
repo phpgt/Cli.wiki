@@ -1,6 +1,7 @@
 + [[Home]]
 + [[Examples]]
 + [[Parameters and arguments]]
++ [[Output streams]]
 + [[Coloured output]]
 + [[Multiple commands]]
 + [[Progress bars]]
