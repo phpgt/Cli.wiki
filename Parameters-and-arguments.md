@@ -50,6 +50,20 @@ $verbose = $arguments->contains("verbose");
 
 The `get($key, $default)` pattern allows simple defaults for optional values, while `contains($key)` is used for boolean flags.
 
+Type-safe getters
+=================
+
+Each `ArgumentValue` can return its next queued value as a native scalar type:
+
+```php
+$workers = $arguments->get("workers", "1")->getInt();
+$threshold = $arguments->get("threshold", "0.75")->getFloat();
+$label = $arguments->get("label", "release")->getString();
+$enabled = $arguments->get("enabled", "0")->getBool();
+```
+
+The available getters are `getString()`, `getInt()`, `getFloat()` and `getBool()`. They use PHP's scalar conversion rules and, like `get()`, consume one value each time they are called. Continue to use `contains()` for valueless flags such as `--verbose`.
+
 When required values are missing, command execution fails with explicit exceptions (`MissingRequiredParameterException`, `MissingRequiredParameterValueException`) and usage text is printed automatically.
 
 ***
