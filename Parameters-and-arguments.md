@@ -37,6 +37,26 @@ public function getOptionalParameterList():array {
 }
 ```
 
+Unrecognised options
+====================
+
+It's easy to mistype an option when you're working at the terminal. Long options such as `--verbose` and short options such as `-v` are only recognised when they appear in the command's required or optional parameter list. If you supply an unknown option, you'll get a helpful error rather than having it silently ignored.
+
+For example, using the command above:
+
+```sh
+$ deploy production --tag v1.2.3 --verbsoe
+Error: Invalid argument supplied: "--verbsoe"
+```
+
+The application also prints the command's usage to the error stream and exits with code `1`, without running the command. Correct the spelling to `--verbose` and you're ready to go.
+
+The same behaviour applies to options with values, such as `--unknown=value` or `-x=value`. Each option in a short-option chain is checked individually: `-dv` is valid for the command above, while `-dx` reports `Invalid argument supplied: "-x"`. Use the declared long name after `--` and the declared short name after `-`; `--v` is not an alias for `--verbose`.
+
+The built-in `--help` and `--version` options remain available without adding them to your parameter lists. Extra positional values are still available as user data; this check applies to options beginning with a dash.
+
+If you're calling `Command::checkArguments()` or `Command::getArgumentValueList()` directly, an unknown option throws `GT\Cli\Argument\InvalidArgumentException`.
+
 Reading values in `run()`
 =========================
 
